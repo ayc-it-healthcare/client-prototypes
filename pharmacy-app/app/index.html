@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Sample Pharmacy app · prototype</title>
+<meta name="description" content="Clickable prototype of a patient app for Sample Compounding Pharmacy. Sample data, prepared by AYC IT Healthcare.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2334317A'/%3E%3Cpath d='M8 21h16l1.500-9.500-5 3.500L16 9l-4.500 6-5-3.500L8 21Z' fill='%23E0B45C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="k-crown" viewBox="0 0 24 24"><path d="M4.500 17.500h15l1.500-9-4.800 3.300L12 5.500 7.800 11.800 3 8.500l1.500 9Z" fill="currentColor"/></symbol>
+    <symbol id="k-today" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M4 10h16M8.500 3v4M15.500 3v4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path d="m9 15 2 2 4-4.200" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="k-pill" viewBox="0 0 24 24"><rect x="2.800" y="8" width="18.400" height="8" rx="4" transform="rotate(-40 12 12)" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="m9.400 8.900 5.200 6.200" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></symbol>
+    <symbol id="k-refill" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.400-5.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path d="M17.500 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="k-chat" viewBox="0 0 24 24"><path d="M5 5.500h14a1.500 1.500 0 0 1 1.500 1.500v8a1.500 1.500 0 0 1-1.500 1.500h-7l-4.500 3.500v-3.500H5A1.500 1.500 0 0 1 3.500 15V7A1.500 1.500 0 0 1 5 5.500Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></symbol>
+    <symbol id="k-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+    <symbol id="k-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="k-x" viewBox="0 0 24 24"><path d="m6.500 6.500 11 11M17.500 6.500l-11 11" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+    <symbol id="k-back" viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="k-next" viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="k-bell" viewBox="0 0 24 24"><path d="M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.500 2h-14l1.500-2Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M10 20.500a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></symbol>
+    <symbol id="k-alert" viewBox="0 0 24 24"><path d="M12 4 3.500 19h17L12 4Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M12 10v4M12 16.700v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="k-box" viewBox="0 0 24 24"><path d="m12 3.500 8 4v9l-8 4-8-4v-9l8-4Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="m4 7.500 8 4 8-4M12 11.500v9" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></symbol>
+    <symbol id="k-heart" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.500 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></symbol>
+    <symbol id="k-send" viewBox="0 0 24 24"><path d="M4 12 20 4.500 15.500 20l-3.500-6.500L4 12Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage" id="stage" data-view="patient">
+
+  <!-- ============ SIDE PANEL (desktop) ============ -->
+  <aside class="side">
+    <div class="side-brand">
+      <span class="mark"><svg aria-hidden="true"><use href="#k-crown"/></svg></span>
+      <div><b>Sample Pharmacy</b><span>and Compounding Center</span></div>
+    </div>
+    <p class="side-tag"><b>Prototype</b> · sample data · nothing is sent or saved</p>
+    <h1>A patient app the pharmacy owns.</h1>
+    <p class="side-lede">Refills and compound orders like the bundled app, plus adherence tracking built around three things the pharmacy asked for.</p>
+
+    <div class="switch" role="tablist" aria-label="View">
+      <button role="tab" aria-selected="true" data-view-btn="patient">Patient app</button>
+      <button role="tab" aria-selected="false" data-view-btn="staff">Pharmacy view</button>
+    </div>
+
+    <ol class="reqs">
+      <li>
+        <b>Missed-dose reporting</b>
+        <span>Patients mark a dose missed, say why, and choose to share it.</span>
+        <button data-demo="missed">Show me</button>
+      </li>
+      <li>
+        <b>Refill reminders and refill information</b>
+        <span>Days of supply, refills left, expiry and beyond-use dates, with reminders before a gap.</span>
+        <button data-demo="refill">Show me</button>
+      </li>
+      <li>
+        <b>Patient-reported barriers</b>
+        <span>A short check-in that turns each barrier into a next step for the pharmacist.</span>
+        <button data-demo="barriers">Show me</button>
+      </li>
+    </ol>
+    <button class="reset" data-demo="reset">Reset the demo</button>
+    <p class="side-foot">Prepared by AYC IT Healthcare. Patient, prescriber and prescription details are fictional.</p>
+  </aside>
+
+  <!-- ============ PHONE ============ -->
+  <div class="device">
+    <div class="mobile-bar">
+      <span><b>Prototype</b> · sample data</span>
+      <div class="switch switch-sm" role="tablist" aria-label="View">
+        <button role="tab" aria-selected="true" data-view-btn="patient">Patient</button>
+        <button role="tab" aria-selected="false" data-view-btn="staff">Pharmacy</button>
+      </div>
+    </div>
+
+    <div class="phone" id="phone">
+      <div class="statusbar" aria-hidden="true"><span id="clock">9:41</span><span class="sb-icons"><i></i><i></i><i></i></span></div>
+      <main class="screen" id="screen" tabindex="-1"></main>
+      <nav class="tabs" id="tabs" aria-label="App sections">
+        <button data-tab="today"><svg aria-hidden="true"><use href="#k-today"/></svg>Today</button>
+        <button data-tab="meds"><svg aria-hidden="true"><use href="#k-pill"/></svg>Meds</button>
+        <button data-tab="refills"><svg aria-hidden="true"><use href="#k-refill"/></svg>Refills</button>
+        <button data-tab="messages"><svg aria-hidden="true"><use href="#k-chat"/></svg>Messages</button>
+        <button data-tab="insights"><svg aria-hidden="true"><use href="#k-chart"/></svg>Insights</button>
+      </nav>
+      <div class="sheet-wrap" id="sheetWrap" hidden>
+        <div class="sheet-scrim" data-act="close-sheet"></div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <!-- ============ PHARMACY VIEW ============ -->
+    <section class="staff" id="staff" hidden aria-label="Pharmacy view"></section>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

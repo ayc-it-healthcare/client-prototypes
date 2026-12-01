@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sample Pharmacy app · wireframes</title>
+<link rel="stylesheet" href="../shared/wire.css">
+</head>
+<body>
+<script src="../shared/wire.js"></script>
+<script>
+(function () {
+  var B = W.B, I = W.I, H = W.H, L = W.L, P = W.P, BTN = W.BTN, R = W.R, C = W.C, PAD = W.PAD, SP = W.SP, HR = W.HR, M = W.M,
+      CHIPS = W.CHIPS, CK = W.CK, SW = W.SW, RING = W.RING, BAR = W.BAR, TABS = W.TABS;
+
+  /* reusable rows */
+  var dose = function (name, state) {
+    return R([B('', 10, 'dk'), C([H(name, 'sm'), P(1, 70)], 'f'),
+      state === 'due' ? '<span class="chip">&#10005;</span><span class="chip on">&#10003;</span>' : '<span class="chip ' + (state === 'missed' ? '' : 'on') + '">' + (state === 'missed' ? 'Missed' : 'Taken') + '</span>'], 'ctr');
+  };
+  var medCard = function (name, pct, note) { return PAD([R([H(name, 'sm'), SP(), '<span class="chip">' + note + '</span>'], 'ctr'), BAR(pct), P(1, 60)]); };
+  var STAGES = ['Received', 'Compounding', 'Quality check', 'Shipped'];
+  var track = function (n) {
+    return C([R(STAGES.map(function (t, i) { return B('', 7, 'f ' + (i < n ? 'dk' : (i === n ? 'acc' : 'wh'))); })),
+              L('Step ' + (n + 1) + ' of 4 · ' + STAGES[n])]);
+  };
+
+  var sheets = [];
+
+  /* ---------- 1. overview ---------- */
+  sheets.push({
+    kicker: 'Wireframes · overview', title: 'A patient app King\'s Pharmacy owns',
+    sub: 'Three ways to organise the app, the flows they share, and what the pharmacy team sees.',
+    html: '<div class="cover"><div>' +
+      '<h2>Where things stand</h2><ul>' +
+      '<li>Sample Compounding Pharmacy, 200 Example Ave, Ste 250, Anytown.</li>' +
+      '<li>The pharmacy\'s website sends patients to a free app that comes with its pharmacy system, for refills and messaging.</li>' +
+      '<li>That app carries the vendor\'s name and is shared with other pharmacies.</li></ul>' +
+      '<h2 style="margin-top:14px">The idea</h2><p>An app under the pharmacy\'s own name that keeps what patients already use (refills, order status, messages) and adds adherence tracking built for a compounding pharmacy.</p>' +
+      '<h2 style="margin-top:14px">What adherence tracking must include</h2>' +
+      '<table class="tbl"><thead><tr><th>Requirement</th><th>Where it lives</th></tr></thead><tbody>' +
+      '<tr><td><b>Missed-dose reporting</b></td><td>Every dose can be marked missed with a reason and a note, and shared with the pharmacist. Sheet 5.</td></tr>' +
+      '<tr><td><b>Refill reminders and refill information</b></td><td>Reminder before supply runs out. Each medication shows supply left, refills left, last fill, expiry and beyond-use date. Sheet 5.</td></tr>' +
+      '<tr><td><b>Patient-reported barriers</b></td><td>A weekly check-in. Each barrier maps to a next step for the patient and the pharmacist. Sheet 5.</td></tr></tbody></table></div>' +
+      '<div><h2>Three directions</h2>' +
+      '<table class="tbl"><thead><tr><th></th><th>Leads with</th><th>Strongest at</th><th>Trade-off</th></tr></thead><tbody>' +
+      '<tr><td><b>A · Today first</b></td><td>Today\'s doses</td><td>Daily use, missed-dose reports</td><td>Refills are one tap away, not first</td></tr>' +
+      '<tr><td><b>B · Orders first</b></td><td>Refills and order status</td><td>Familiar to current app users</td><td>Adherence is a side tab, so fewer reports</td></tr>' +
+      '<tr><td><b>C · Care plan</b></td><td>Pharmacist check-ins</td><td>Barriers and the patient relationship</td><td>Needs pharmacist time to keep up</td></tr></tbody></table>' +
+      '<h2 style="margin-top:16px">Recommendation</h2><p>Build on <b>A</b>: the home screen is today\'s doses with the refill reminder on top. Keep <b>B</b>\'s refill and order tracking as its own tab, so nothing is lost from the current app. Bring in <b>C</b>\'s check-in as a weekly card instead of the whole home screen.</p>' +
+      '<p>The clickable prototype follows this recommendation.</p>' +
+      '<h2 style="margin-top:14px">Needed from the pharmacy</h2><ul><li>Which pharmacy system the app must connect to for prescriptions and refills.</li><li>Logo and brand colors.</li><li>Who answers messages and check-ins, and how fast.</li></ul></div></div>'
+  });
+
+  /* ---------- 2. direction A ---------- */
+  var tA = ['Today', 'Meds', 'Refills', 'Msgs', 'Insights'];
+  sheets.push({
+    kicker: 'Direction A', title: 'Today first', sub: 'The app opens on today\'s doses. Adherence is the daily habit; refills ride along.', spread: true, stack: true,
+    frames: [
+      W.phone('Home', [L('Wed, Nov 11'), H('Good afternoon, Jordan'), M(1, PAD([R([RING(), C([H('2 of 5 doses taken', 'sm'), P(1)], 'f')], 'ctr')], 'tint')),
+        M(2, B('Refill reminder: 5 days left &nbsp;[Refill]', 24, 'dash')), L('Morning'), M(3, PAD([dose('Levothyroxine', 'taken'), HR(), dose('Vitamin D3', 'due')])), L('Evening'), PAD([dose('Progesterone', 'due')]),
+        M(4, B('Weekly check-in &nbsp;[Start]', 22, 'wh')), SP(), TABS(tA, 0)], 'mid'),
+      W.phone('Medications', [H('Medications'), medCard('Levothyroxine', 70, 'Tablet'), medCard('Estradiol cream', 30, 'Compounded'), M(5, medCard('Progesterone', 16, 'Compounded')), medCard('Naltrexone', 52, 'Compounded'), SP(), TABS(tA, 1)], 'mid'),
+      W.phone('Refills', [H('Refills and orders'), L('Due soon'), PAD([R([H('Progesterone', 'sm'), SP(), '<span class="chip on">5 days</span>'], 'ctr'), R([BTN('Details'), BTN('Refill', 'pri')], 'ctr')]),
+        L('In progress'), M(6, PAD([H('Estradiol cream', 'sm'), track(1)])), L('Reminders'), PAD([R([C([H('Remind me before I run out', 'sm'), P(1)], 'f'), SW()], 'ctr'), CHIPS(['3 days', '5 days', '7 days'], [1])]), SP(), TABS(tA, 2)], 'mid'),
+      W.phone('Insights', [H('Insights'), M(7, PAD([H('Doses taken, last 7 days', 'sm'), R([B('', 40, 'f dk'), B('', 30, 'f dk'), B('', 40, 'f dk'), B('', 22, 'f'), B('', 40, 'f dk'), B('', 30, 'f dk'), B('', 16, 'f acc')], '')])),
+        L('Missed doses'), PAD([H('Vitamin D3 · today', 'sm'), P(1), HR(), H('Progesterone · Nov 8', 'sm'), P(1)]), L('Barriers you reported'), PAD([P(2)]), SP(), TABS(tA, 4)], 'mid')
+    ],
+    notes: W.notes([
+      'One number for the day. It moves as doses are marked.',
+      'Refill reminder appears where the patient already looks every day.',
+      'Two buttons per dose: took it, or missed it. Missed opens the reason sheet.',
+      'Barriers check-in is a weekly card, not a separate destination.',
+      'Supply bar turns to a warning color as it runs low.',
+      'Compound orders show the four stages the pharmacy works through.',
+      'History gives the patient and pharmacist the same picture.'
+    ])
+  });
+
+  /* ---------- 3. direction B ---------- */
+  var tB = ['Refills', 'Orders', 'Doses', 'Msgs', 'Account'];
+  sheets.push({
+    kicker: 'Direction B', title: 'Orders first', sub: 'Closest to the app patients use now. Refill and order status lead; adherence is a tab.', spread: true, stack: true,
+    frames: [
+      W.phone('Home', [H('Your prescriptions'), M(1, R([B('Enter Rx number', 20, 'f wh'), BTN('Refill', 'pri')], 'ctr')), L('Ready to refill'), M(2, C([CK('Progesterone · 5 days left', true), CK('Naltrexone · renewal needed'), CK('Levothyroxine · 22 days left')])),
+        BTN('Refill selected (1)', 'pri blk'), L('In progress'), PAD([H('Estradiol cream', 'sm'), track(1)]), M(3, B('Today: 2 of 5 doses &nbsp;[Log doses]', 22, 'dash')), SP(), TABS(tB, 0)], 'mid'),
+      W.phone('Refill request', [L('&lsaquo; Back'), H('Request a refill'), PAD([H('Progesterone 100 mg', 'sm'), P(1), L('1 refill remaining')]), L('How would you like to get it?'), M(4, C([CK('Ship by FedEx', true), CK('Pick up in Anytown')])),
+        L('Note to pharmacy (optional)'), B('', 34, 'wh'), SP(), BTN('Send refill request', 'pri blk'), TABS(tB, 0)], 'mid'),
+      W.phone('Order status', [H('Orders'), M(5, PAD([R([H('Estradiol cream', 'sm'), SP(), '<span class="chip on">Compounding</span>'], 'ctr'), track(1), P(1)])), PAD([R([H('Progesterone', 'sm'), SP(), '<span class="chip">Received</span>'], 'ctr'), track(0)]),
+        L('Completed'), PAD([R([H('Levothyroxine', 'sm'), SP(), '<span class="chip">Picked up</span>'], 'ctr'), P(1)]), SP(), TABS(tB, 1)], 'mid'),
+      W.phone('Doses', [H('Today\'s doses'), M(6, PAD([dose('Levothyroxine', 'taken'), HR(), dose('Estradiol cream', 'taken'), HR(), dose('Vitamin D3', 'due'), HR(), dose('Progesterone', 'due')])), M(7, B('Anything getting in the way? &nbsp;[Check in]', 24, 'wh')), SP(), TABS(tB, 2)], 'mid')
+    ],
+    notes: W.notes([
+      'Refill by prescription number, as patients do today.',
+      'Or tick the prescriptions that are due and refill them together.',
+      'Adherence appears on the home screen only as a one-line strip.',
+      'Delivery choice per request. Shipping suits a pharmacy that ships statewide.',
+      'Order tracking is the second tab.',
+      'Dose logging works the same as in A, but patients must go looking for it.',
+      'Check-in sits at the bottom of the Doses tab, so it is seen less often.'
+    ])
+  });
+
+  /* ---------- 4. direction C ---------- */
+  var tC = ['Plan', 'Check-in', 'Msgs', 'Meds', 'Refills'];
+  sheets.push({
+    kicker: 'Direction C', title: 'Care plan', sub: 'The pharmacist relationship leads. Check-ins and messages come first; doses and refills become tasks.', spread: true, stack: true,
+    frames: [
+      W.phone('Home', [H('Your care plan'), M(1, PAD([R([B('RPh', 24, 'dk'), C([H('From your pharmacist', 'sm'), P(2)], 'f')], 'ctr'), BTN('Reply')], 'tint')), L('This week'), M(2, C([CK('Take today\'s doses (2 of 5)', false), CK('Refill progesterone by Nov 16', false), CK('Answer the weekly check-in', false), CK('Estradiol refill: compounding', true)])),
+        M(3, B('How is it going? &nbsp;[Start check-in]', 26, 'acc')), SP(), TABS(tC, 0)], 'mid'),
+      W.phone('Check-in', [H('What gets in the way?'), P(2), M(4, C([CK('I forget doses'), CK('Cost is a problem'), CK('Side effects bother me'), CK('Hard to take', true), CK('Not sure how to take it'), CK('Getting to the pharmacy', true), CK('I run out early'), CK('Nothing right now')])), SP(), BTN('Continue', 'pri blk'), TABS(tC, 1)], 'mid'),
+      W.phone('Messages', [H('Messages'), M(5, C([B('Pharmacy: your refill is being compounded...', 30, 'wh'), R(['<div style="width:22px;flex:none"></div>', B('Can this be made in a different form?', 28, 'acc f')]), B('Pharmacy: yes, we can discuss options...', 30, 'wh')])),
+        CHIPS(['Is my refill ready?', 'Different form?', 'Cost question']), R([B('Write a message', 22, 'f wh'), BTN('Send', 'pri')], 'ctr'), M(6, B('Not for emergencies. Call 911.', 18, 'dash')), SP(), TABS(tC, 2)], 'mid'),
+      W.phone('Medications', [H('Medications'), medCard('Estradiol cream', 30, 'Compounded'), medCard('Progesterone', 16, 'Compounded'), M(7, PAD([H('Today\'s doses', 'sm'), dose('Vitamin D3', 'due'), HR(), dose('Progesterone', 'due')])), SP(), TABS(tC, 3)], 'mid')
+    ],
+    notes: W.notes([
+      'A note from the pharmacist is the first thing the patient sees.',
+      'Doses, refills and check-ins are presented as one weekly task list.',
+      'The check-in is the main call to action.',
+      'Barriers are a single screen of plain statements.',
+      'Messaging is a full tab with quick questions suited to compounding.',
+      'Clear line that messages are not for emergencies.',
+      'Dose logging lives inside Medications, two taps from home.'
+    ])
+  });
+
+  /* ---------- 5. shared flows ---------- */
+  sheets.push({
+    kicker: 'Shared flows · the three requirements', title: 'Missed dose, refill information, barriers', sub: 'These work the same way in all three directions.', spread: true, stack: true,
+    frames: [
+      W.phone('Missed dose · 1', [B('', 6, 'dk'), H('Report a missed dose'), L('Vitamin D3 · 8:00 AM'), L('What happened?'), M(1, CHIPS(['I forgot', 'I ran out', 'Side effects', 'Cost', 'Not with me', 'Hard to take', 'Didn\'t need it', 'Something else'], [5])),
+        L('Add a note (optional)'), B('', 30, 'wh'), M(2, R([C([H('Share with my pharmacist', 'sm'), P(1)], 'f'), SW()], 'ctr')), SP(), BTN('Save report', 'pri blk')], 'mid'),
+      W.phone('Missed dose · 2', [B('&#10003;', 26, 'dk'), H('Missed dose recorded'), P(2), M(3, C([BTN('Ask about a different form', 'pri blk'), BTN('Done', 'blk')])), B('Reason decides the next step:<br>ran out &rarr; refill · forgot &rarr; reminders<br>side effects &rarr; message + 911 line', 54, 'dash'), SP()], 'mid'),
+      W.phone('Refill information', [L('&lsaquo; Medications'), H('Progesterone 100 mg'), PAD([H('5 days of supply left', 'sm'), BAR(16), L('Runs out Nov 16')]), L('Refill information'),
+        M(4, PAD([R([L('Rx number'), SP(), L('0000000')], 'sb'), HR(), R([L('Refills left'), SP(), L('1')], 'sb'), HR(), R([L('Last filled'), SP(), L('Oct 17')], 'sb'), HR(), R([L('Rx expires'), SP(), L('Feb 2027')], 'sb'), HR(), R([L('Beyond-use date'), SP(), L('Dec 21')], 'sb'), HR(), R([L('Delivery'), SP(), L('FedEx')], 'sb')])),
+        M(5, PAD([R([C([H('Remind me before I run out', 'sm')], 'f'), SW()], 'ctr'), CHIPS(['3 days', '5 days', '7 days'], [1])])), SP(), BTN('Request refill', 'pri blk')], 'mid'),
+      W.phone('Check-in · 1', [B('', 5, 'acc'), H('What gets in the way?'), M(6, C([CK('I forget doses'), CK('Cost is a problem', true), CK('Side effects bother me'), CK('Hard to take', true), CK('Not sure how to take it'), CK('Getting to the pharmacy'), CK('I run out early'), CK('Too many to track'), CK('Nothing right now')])), SP(), BTN('Continue', 'pri blk')], 'mid'),
+      W.phone('Check-in · 2', [B('', 5, 'acc'), H('Here is what can help'), M(7, C([PAD([L('Hard to take'), R([C([H('Ask about a different form', 'sm'), P(1)], 'f'), SW()], 'ctr')]), PAD([L('Cost is a problem'), R([C([H('Ask about cost options', 'sm'), P(1)], 'f'), SW()], 'ctr')])])),
+        L('Anything else? (optional)'), B('', 30, 'wh'), SP(), R([BTN('Back'), '<span class="btn pri" style="flex:1">Send to pharmacist</span>'], 'ctr')], 'mid')
+    ],
+    notes: W.notes([
+      'One tap for the reason. Eight plain options, no free text required.',
+      'Sharing is on by default and can be switched off for any single report.',
+      'The follow-up changes with the reason, so a report leads somewhere useful.',
+      'Everything a patient asks the pharmacy about a refill, on one screen. Beyond-use date shows only for compounded items.',
+      'One reminder setting covers every prescription: on or off, and how many days ahead.',
+      'Barriers are statements a patient would say, not clinical terms.',
+      'Each barrier offers one concrete step. The pharmacist sees the answers whether or not the step is accepted.'
+    ])
+  });
+
+  /* ---------- 6. pharmacy view ---------- */
+  sheets.push({
+    kicker: 'Pharmacy view', title: 'What the team sees',
+    frames: [
+      W.desk('Pharmacy dashboard', [
+        R([C([H('Pharmacy view'), P(1, 60)], 'f'), '<span class="chip">Today</span>'], 'ctr'),
+        M(1, R([PAD([H('6', 'xl'), L('Need outreach')], 'f'), PAD([H('8', 'xl'), L('Missed doses this week')], 'f'), PAD([H('7', 'xl'), L('Barriers this week')], 'f'), PAD([H('3', 'xl'), L('Refills due in 7 days')], 'f')])),
+        H('Needs outreach', 'sm'),
+        M(2, PAD([R([L('Patient'), SP(), L('What they reported'), SP(), L('Suggested step'), SP(), L('Status')], 'sb'), HR(),
+          R([C([P(2)], 'f'), C([H('Missed dose: hard to take', 'sm'), P(1)], 'f'), C([P(2)], 'f'), BTN('Mark contacted', 'pri')], 'ctr'), HR(),
+          R([C([P(2)], 'f'), C([H('Barrier: cost', 'sm'), P(1)], 'f'), C([P(2)], 'f'), BTN('Mark contacted', 'pri')], 'ctr'), HR(),
+          R([C([P(2)], 'f'), C([H('Missed 3 doses: ran out', 'sm'), P(1)], 'f'), C([P(2)], 'f'), BTN('Contacted')], 'ctr')])),
+        H('Refill activity', 'sm'),
+        M(3, PAD([R([C([P(1)], 'f'), C([P(1)], 'f'), '<span class="chip on">Compounding · FedEx</span>'], 'ctr'), HR(), R([C([P(1)], 'f'), C([P(1)], 'f'), '<span class="chip">5 days left, no request yet</span>'], 'ctr'), HR(), R([C([P(1)], 'f'), C([P(1)], 'f'), '<span class="chip">Quality check · Pickup</span>'], 'ctr')])),
+        SP()
+      ]),
+      W.phone('Patient side', [L('Wed, Nov 11'), H('Good afternoon'), PAD([R([RING(), C([H('2 of 5 doses', 'sm'), P(1)], 'f')], 'ctr')], 'tint'), PAD([dose('Vitamin D3', 'missed'), HR(), dose('Progesterone', 'due')]), B('Weekly check-in', 22, 'wh'), SP(), TABS(tA, 0)])
+    ],
+    notes: W.notes([
+      'Four counts for the day. Each one is a list the team can open.',
+      'One row per report: who, what they said in their own words, and a suggested step. Staff mark it contacted when done.',
+      'Refill requests and low-supply patients in one place, including patients who have not asked yet.'
+    ], W.req('What owning the app adds', 'The pharmacy\'s own name on patients\' phones, the reasons behind missed doses, and a daily outreach list. These come from features built for this pharmacy.') +
+       W.req('Privacy', 'Patient reports are health information. The production app needs a signed agreement, secure sign-in and audit logs before any real patient uses it.'))
+  });
+
+  W.mount(sheets, 'Sample Compounding Pharmacy · app wireframes', 'Prepared by AYC IT Healthcare · low fidelity, sample data');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sample Street Dental · website wireframes</title>
+<link rel="stylesheet" href="../shared/wire.css">
+</head>
+<body>
+<script src="../shared/wire.js"></script>
+<script>
+(function () {
+  var B = W.B, I = W.I, H = W.H, L = W.L, P = W.P, BTN = W.BTN, R = W.R, C = W.C, PAD = W.PAD, SP = W.SP, HR = W.HR, M = W.M, CHIPS = W.CHIPS, CK = W.CK;
+
+  /* shared chrome */
+  var nav = function (on) {
+    var items = ['Services', 'About', 'New patients', 'Contact'];
+    return R([B('Logo', 18, 'wh'), SP(),
+      items.map(function (t) { return '<span class="lbl" style="' + (t === on ? 'color:#222;text-decoration:underline' : '') + '">' + t + '</span>'; }).join(''),
+      BTN('Request appointment', 'pri')], 'ctr');
+  };
+  var mnav = function () { return R([B('Logo', 16, 'wh'), SP(), BTN('Menu')], 'ctr'); };
+  var foot = function () { return R([C([B('Logo', 14, 'dk'), P(2)], 'f'), C([P(4, 70)], 'f'), C([L('Hours'), P(3, 80)], 'f')], '') ; };
+  var mbar = function () { return R([BTN('Call'), '<span class="btn pri" style="flex:1">Request appointment</span>'], 'ctr'); };
+  var pagehead = function (kicker, title) { return PAD([L(kicker), H(title, 'xl'), P(2, 70)], 'tint'); };
+
+  var sheets = [];
+
+  /* ---------- 1. overview ---------- */
+  sheets.push({
+    kicker: 'Wireframes · overview', title: 'Sample Street Dental website',
+    sub: 'Structure and page layouts for a new site. Six pages, one job: turn a visitor into an appointment request or a phone call.',
+    html: '<div class="cover"><div>' +
+      '<h2>What we know</h2><ul>' +
+      '<li>Sample Street Dental, 100 Sample St, Anytown, CA 90000.</li>' +
+      '<li>Listed for general, cosmetic, orthodontic and preventive dentistry, including whitening, implants and cleanings.</li>' +
+      '<li>Listed hours: Mon to Fri 9 to 5, Sat 9 to noon.</li>' +
+      '<li>No official website was found. Directories disagree on the phone number, so it is marked "to confirm".</li></ul>' +
+      '<h2 style="margin-top:14px">Goals for the site</h2><ul>' +
+      '<li>Appointment request in under a minute, on a phone.</li>' +
+      '<li>Hours, address and phone visible without scrolling.</li>' +
+      '<li>Answer new-patient questions before they call.</li>' +
+      '<li>Give the practice a place for its own story, team and forms.</li></ul>' +
+      '<h2 style="margin-top:14px">Needed from the practice</h2><ul>' +
+      '<li>Confirmed phone, hours and dentist name.</li><li>Photos, team bios, logo.</li><li>Insurance plans, payment options, patient forms.</li></ul></div>' +
+      '<div><h2>Site map</h2><div class="map">' +
+      '<div class="node top">Home</div><div class="stem"></div>' +
+      '<div class="lvl"><div class="node">Services<small>6 categories</small></div><div class="node">About<small>practice + team</small></div><div class="node">New patients<small>first visit, forms, FAQ</small></div></div>' +
+      '<div class="lvl"><div class="node">Request appointment<small>4 steps + confirmation</small></div><div class="node">Contact<small>phone, map, hours, message</small></div></div></div>' +
+      '<h2 style="margin-top:18px">Appointment request flow</h2><div class="flow">' +
+      '<div class="node map" style="border:1.5px solid #222;border-radius:5px;padding:5px 8px;font-weight:700">1 Visit</div><span class="arrow">&rarr;</span>' +
+      '<div class="node map" style="border:1.5px solid #222;border-radius:5px;padding:5px 8px;font-weight:700">2 Timing</div><span class="arrow">&rarr;</span>' +
+      '<div class="node map" style="border:1.5px solid #222;border-radius:5px;padding:5px 8px;font-weight:700">3 Details</div><span class="arrow">&rarr;</span>' +
+      '<div class="node map" style="border:1.5px solid #222;border-radius:5px;padding:5px 8px;font-weight:700">4 Review</div><span class="arrow">&rarr;</span>' +
+      '<div class="node map" style="border:1.5px solid #222;border-radius:5px;padding:5px 8px;font-weight:700;background:#222;color:#fff">Received</div></div>' +
+      '<p style="margin-top:12px">Every page keeps two actions in reach: request an appointment, or call. On phones they sit in a fixed bar at the bottom of the screen.</p></div></div>'
+  });
+
+  /* ---------- 2. home ---------- */
+  sheets.push({
+    kicker: 'Page 1 of 6', title: 'Home',
+    frames: [
+      W.desk('Desktop · 1280', [
+        M(1, nav()),
+        M(2, R([C([L('Eyebrow'), H('Headline: care that feels local', 'xl'), P(3, 85), R([BTN('Request an appointment', 'pri'), BTN('Call')], 'ctr'), L('&#9679; Open now until 5:00 pm')], 'f'), C([I('Office / team photo', 118)], 'f')])),
+        M(3, R([B('Mon to Fri hours', 22, 'f'), B('Saturday hours', 22, 'f'), B('Address', 22, 'f'), B('Phone', 22, 'f')])),
+        M(4, C([H('What we do'), R([B('Preventive', 44, 'f wh'), B('General', 44, 'f wh'), B('Cosmetic', 44, 'f wh')]), R([B('Implants', 44, 'f wh'), B('Orthodontics', 44, 'f wh'), B('Not sure? Request', 44, 'f acc')])])),
+        M(5, PAD([H('Your first visit, in three steps'), R([B('1 Request a time', 34, 'f wh'), B('2 Fill in forms', 34, 'f wh'), B('3 Meet the team', 34, 'f wh')])], 'tint')),
+        M(6, R([C([I('Map', 62)], 'f'), C([H('On Sample Street in Anytown'), P(3), R([BTN('Get directions', 'pri'), BTN('Contact')], 'ctr')], 'f')])),
+        SP(), foot()
+      ]),
+      W.phone('Phone · 390', [
+        mnav(), I('Photo', 54), H('Headline'), P(2), BTN('Request an appointment', 'pri blk'), BTN('Call (555)...', 'blk'),
+        B('Hours · address · phone', 30), H('What we do', 'sm'), B('Preventive', 20, 'wh'), B('General', 20, 'wh'), B('Cosmetic', 20, 'wh'), SP(),
+        M(7, mbar())
+      ])
+    ],
+    notes: W.notes([
+      'Sticky header. The appointment button is the only filled button in the nav.',
+      'Hero states what the office does and where. "Open now" is worked out from the office hours.',
+      'Hours, address and phone repeated as a strip so nobody has to hunt for them.',
+      'Five service cards link to the matching section of the Services page. The sixth card is a call to action.',
+      'First-visit steps lower the barrier for new patients and lead to the New patients page.',
+      'Map block opens directions in the visitor\'s maps app.',
+      'Phone only: Call and Request appointment stay fixed at the bottom of every page.'
+    ])
+  });
+
+  /* ---------- 3. services ---------- */
+  sheets.push({
+    kicker: 'Page 2 of 6', title: 'Services',
+    frames: [
+      W.desk('Desktop · 1280', [
+        nav('Services'), pagehead('Services', 'Care for every stage of your smile'),
+        R([M(1, C([L('Preventive'), L('General'), L('Cosmetic'), L('Implants'), L('Orthodontics'), L('Urgent visits')]), ''),
+           C([M(2, PAD([R([B('icon', 26), C([H('Preventive care'), P(2), CK('Check-ups and exams', true), CK('Cleanings', true)], 'f')])])),
+              PAD([R([B('icon', 26), C([H('General dentistry'), P(2)], 'f')])]),
+              PAD([R([B('icon', 26), C([H('Cosmetic and whitening'), P(2)], 'f')])]),
+              PAD([R([B('icon', 26), C([H('Dental implants'), P(1)], 'f')])]),
+              M(3, PAD([R([B('!', 26, 'dk'), C([H('Tooth pain and urgent visits'), P(1), BTN('Call the office')], 'f')])]))], 'f')]),
+        M(4, B('Ready to book? &nbsp; [ Request an appointment ]', 34, 'acc')),
+        SP(), foot()
+      ]),
+      W.phone('Phone · 390', [
+        mnav(), L('Services'), H('Care for every stage'), M(1, CHIPS(['Preventive', 'General', 'Cosmetic', 'Implants'], [0])),
+        PAD([H('Preventive care', 'sm'), P(2), CK('Check-ups', true), CK('Cleanings', true)]), PAD([H('General dentistry', 'sm'), P(2)]), PAD([H('Cosmetic', 'sm'), P(1)]), SP(), mbar()
+      ])
+    ],
+    notes: W.notes([
+      'Category list stays in view on desktop. On phones it becomes a row of chips that scrolls sideways.',
+      'Each service: plain-language summary plus a short list of what is included. Items not yet confirmed with the practice are tagged in the prototype.',
+      'Urgent visits tell people to call during opening hours and to call 911 for a medical emergency. No online booking for pain.',
+      'Every page ends with the same call to action.'
+    ])
+  });
+
+  /* ---------- 4. about ---------- */
+  sheets.push({
+    kicker: 'Page 3 of 6', title: 'About',
+    frames: [
+      W.desk('Desktop · 1280', [
+        nav('About'), pagehead('About the practice', 'A neighborhood office on Sample Street'),
+        M(1, R([C([I('Office front or reception', 120)], 'f'), C([H('What to expect from us'), B('Clear explanations', 24, 'wh'), B('Care in one place', 24, 'wh'), B('Hours that fit real schedules', 24, 'wh')], 'f')])),
+        M(2, PAD([H('Meet your dentist'), R([PAD([R([I('Photo', 60), C([H('Dentist name, DDS', 'sm'), L('Dentist'), P(3)], 'f')])], 'f'), PAD([R([I('Photo', 60), C([H('Hygiene and front desk', 'sm'), L('Team'), P(3)], 'f')])], 'f')])], 'tint')),
+        M(3, B('Come and say hello &nbsp; [ New patient information ]', 34, 'acc')),
+        SP(), foot()
+      ]),
+      W.phone('Phone · 390', [
+        mnav(), L('About'), H('A neighborhood office'), I('Photo', 60), H('What to expect', 'sm'), B('Clear explanations', 18, 'wh'), B('Care in one place', 18, 'wh'),
+        PAD([R([I('Photo', 34), C([H('Dentist', 'sm'), P(2)], 'f')])]), SP(), mbar()
+      ])
+    ],
+    notes: W.notes([
+      'Real photos from the practice. No stock photos of other people\'s teeth.',
+      'Team cards hold a photo, name, role and a short bio. Bios are written with the practice and approved by each person before publishing.',
+      'Leads on to the New patients page, since "who are they" is usually followed by "how do I start".'
+    ])
+  });
+
+  /* ---------- 5. new patients ---------- */
+  sheets.push({
+    kicker: 'Page 4 of 6', title: 'New patients',
+    frames: [
+      W.desk('Desktop · 1280', [
+        nav('New patients'), pagehead('New patients', 'Everything you need before your first visit'),
+        R([C([M(1, C([H('What to bring'), CK('Photo ID', true), CK('Insurance card', true), CK('Medication list', true)])),
+              M(2, C([H('What happens at your first visit'), B('1 Check-in', 20, 'wh'), B('2 Exam', 20, 'wh'), B('3 Your plan', 20, 'wh')])),
+              M(3, C([H('Patient forms'), R([B('Registration PDF', 26, 'f dash'), B('Health history PDF', 26, 'f dash'), B('Privacy notice PDF', 26, 'f dash')])])),
+              M(4, C([H('Common questions'), B('+ How do I book my first appointment?', 18, 'wh'), B('+ What if I need to reschedule?', 18, 'wh'), B('+ Do you see children?', 18, 'wh')]))], 'f'),
+           C([M(5, PAD([H('Insurance and payment', 'sm'), P(3)])), M(6, PAD([H('Ready when you are', 'sm'), BTN('Request an appointment', 'pri blk'), BTN('Call', 'blk')], 'tint'))], '')], ''),
+        SP(), foot()
+      ]),
+      W.phone('Phone · 390', [
+        mnav(), L('New patients'), H('Before your first visit'), H('What to bring', 'sm'), CK('Photo ID', true), CK('Insurance card', true),
+        H('First visit', 'sm'), B('1 Check-in', 16, 'wh'), B('2 Exam', 16, 'wh'), B('3 Your plan', 16, 'wh'), H('Forms', 'sm'), B('Registration PDF', 18, 'dash'), SP(), mbar()
+      ])
+    ],
+    notes: W.notes([
+      'Checklist so patients arrive prepared.',
+      'Three-step outline of the visit, in plain language.',
+      'Forms download as PDFs supplied by the practice. Online forms can come later.',
+      'Accordion of questions the front desk answers most. Answers come from the practice.',
+      'Insurance and payment panel. Plans accepted are listed only once the practice confirms them.',
+      'Booking panel stays beside the content on desktop and moves below it on phones.'
+    ])
+  });
+
+  /* ---------- 6. appointment ---------- */
+  var prog = function (n) { return R([1, 2, 3, 4].map(function (i) { return B(i + (i === n ? ' ' + ['Visit', 'Timing', 'Details', 'Review'][i - 1] : ''), 14, 'f ' + (i === n ? 'acc' : (i < n ? 'dk' : 'wh'))); })); };
+  sheets.push({
+    kicker: 'Page 5 of 6', title: 'Request an appointment', spread: true, stack: true,
+    frames: [
+      W.phone('1 · Visit', [mnav(), M(1, prog(1)), H('What is the visit for?', 'sm'), M(2, C([CK('Check-up and cleaning', true), CK('Tooth pain or a problem'), CK('Whitening or cosmetic'), CK('Implants'), CK('Orthodontics'), CK('Something else')])),
+        H('Visited before?', 'sm'), CHIPS(['New patient', 'Been before'], [0]), M(3, B('In severe pain? Call. Emergency: 911', 22, 'dash')), SP(), BTN('Continue', 'pri blk')], 'mid'),
+      W.phone('2 · Timing', [mnav(), prog(2), H('Which days work?', 'sm'), M(4, CHIPS(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], [1, 5])), H('Time of day', 'sm'), CHIPS(['Morning', 'Afternoon', 'Any'], [0]),
+        L('Saturday is mornings only'), SP(), R([BTN('Back'), '<span class="btn pri" style="flex:1">Continue</span>'], 'ctr')], 'mid'),
+      W.phone('3 · Your details', [mnav(), prog(3), H('How can we reach you?', 'sm'), M(5, C([L('Full name'), B('', 18, 'wh'), L('Phone'), B('', 18, 'wh'), L('Email (optional)'), B('', 18, 'wh'), L('Anything we should know? (optional)'), B('', 34, 'wh')])),
+        CHIPS(['Call me', 'Text me', 'Email me'], [0]), SP(), R([BTN('Back'), '<span class="btn pri" style="flex:1">Review</span>'], 'ctr')], 'mid'),
+      W.phone('4 · Review', [mnav(), prog(4), H('Check your request', 'sm'), M(6, PAD([L('Visit'), P(1), HR(), L('Days / time'), P(1), HR(), L('Name / phone'), P(2), HR(), L('Contact by'), P(1)])),
+        SP(), R([BTN('Back'), '<span class="btn pri" style="flex:1">Send request</span>'], 'ctr')], 'mid'),
+      W.phone('Received', [mnav(), B('&#10003;', 30, 'dk'), H('Request received'), P(2), M(7, PAD([L('Summary'), P(4)])), B('Office will contact you to confirm', 24, 'dash'), SP(), BTN('Back to home', 'blk'), BTN('Start another request', 'pri blk')], 'mid')
+    ],
+    notes: W.notes([
+      'Progress bar shows four short steps. One question group per screen.',
+      'Large tap targets. The reason helps the office choose the appointment length.',
+      'Pain is routed to the phone, with a 911 line for emergencies.',
+      'Patients choose days and a time of day. The office picks the slot, so no calendar sync is needed at launch.',
+      'Only name and phone are required. The notes field asks people not to include sensitive medical details.',
+      'Review screen before sending, so mistakes are caught.',
+      'Confirmation repeats the request and says clearly that it is a request, not a confirmed booking.'
+    ])
+  });
+
+  /* ---------- 7. contact ---------- */
+  sheets.push({
+    kicker: 'Page 6 of 6', title: 'Contact',
+    frames: [
+      W.desk('Desktop · 1280', [
+        nav('Contact'), pagehead('Contact', 'Call, visit or send a note'),
+        R([C([M(1, R([PAD([L('Phone'), H('(555) number', 'sm')], 'f'), PAD([L('Address'), H('100 Sample St', 'sm')], 'f')])),
+              M(2, PAD([H('Office hours', 'sm'), B('Monday', 14, 'wh'), B('Tuesday', 14, 'wh'), B('Wednesday · today', 14, 'dk'), B('Thursday', 14, 'wh'), B('Friday', 14, 'wh'), B('Saturday', 14, 'wh'), B('Sunday · closed', 14, 'wh')])),
+              I('Map', 70)], 'f'),
+           C([M(3, PAD([H('Send a message', 'sm'), L('Name'), B('', 18, 'wh'), L('Phone or email'), B('', 18, 'wh'), L('Message'), B('', 60, 'wh'), BTN('Send message', 'pri'), L('For appointments, use the appointment form')]))], 'f')]),
+        SP(), foot()
+      ], ''),
+      W.phone('Phone · 390', [
+        mnav(), L('Contact'), H('Call, visit or send a note'), PAD([L('Phone'), H('(555) number', 'sm')]), PAD([L('Address'), H('100 Sample St', 'sm')]),
+        PAD([H('Office hours', 'sm'), P(4)]), I('Map', 46), SP(), mbar()
+      ])
+    ],
+    notes: W.notes([
+      'Phone and address are large tap targets: one opens the dialer, the other opens maps.',
+      'Full week of hours with today highlighted.',
+      'Short message form for general questions. It points appointment requests to the appointment form so they arrive with the right details.'
+    ])
+  });
+
+  W.mount(sheets, 'Sample Street Dental · website wireframes', 'Prepared by AYC IT Healthcare · low fidelity, not final design');
+})();
+</script>
+</body>
+</html>
